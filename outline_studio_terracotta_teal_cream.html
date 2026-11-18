@@ -1,0 +1,1947 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FBF8F0" />
+  <title>SEO Outline Studio</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #172033;
+      --muted: #6b7280;
+      --line: #e2e7ef;
+      --line-strong: #cbd5e1;
+      --blue: #3867d6;
+      --blue-dark: #2451b7;
+      --blue-soft: #edf3ff;
+      --green: #18794e;
+      --green-soft: #e9f8ef;
+      --red: #b42318;
+      --red-soft: #fff1f0;
+      --shadow: 0 8px 30px rgba(27, 45, 84, .06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      background: var(--bg);
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(56,103,214,.18);
+      outline-offset: 1px;
+      border-color: #7ea0f4 !important;
+    }
+    .app-shell { max-width: 1180px; margin: 0 auto; padding: 34px 26px 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto;
+      border-radius: 13px; color: white; font-size: 21px; font-weight: 800;
+      background: linear-gradient(145deg, #4778ea, #2e55bd); box-shadow: 0 5px 14px rgba(56,103,214,.23);
+    }
+    h1 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.55px; font-weight: 760; }
+    .subtitle { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .save-state { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: #22a06b; }
+    .panel { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .intro-panel { padding: 20px 22px 17px; margin-bottom: 16px; }
+    .intro-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .intro-title { margin: 0; font-size: 15px; font-weight: 750; }
+    .intro-help { margin: 5px 0 0; color: var(--muted); font-size: 12px; max-width: 690px; }
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+    .stat { display: inline-flex; gap: 6px; align-items: center; padding: 5px 9px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; color: #556070; font-size: 11px; }
+    .stat strong { color: #273246; font-weight: 750; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 17px 0 14px; }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .editor-head-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; }
+    .editor-panel-head .btn { flex: 0 0 auto; white-space: nowrap; }
+    .btn {
+      border: 1px solid var(--line-strong); color: #344054; background: white; border-radius: 9px;
+      padding: 9px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 12px; font-weight: 650; min-height: 36px; transition: background .15s, border .15s, transform .15s;
+    }
+    .btn:hover { background: #f8faff; border-color: #9eb3d9; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { color: white; background: var(--blue); border-color: var(--blue); }
+    .btn-primary:hover { color: white; background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-quiet { background: transparent; }
+    .btn-danger:hover { background: var(--red-soft); border-color: #f2b8b5; color: var(--red); }
+    .btn-icon { width: 32px; height: 32px; min-height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; color: #697586; background: transparent; font-size: 18px; line-height: 1; }
+    .btn-icon:hover { background: #f0f4fb; border-color: #e4eaf5; color: #2d4e91; }
+    .btn-icon.add { color: var(--blue); font-size: 23px; font-weight: 400; }
+    .btn-icon.delete:hover { color: var(--red); background: var(--red-soft); border-color: #f3cecb; }
+    .editor-panel { overflow: clip; }
+    .editor-panel-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 14px; background: #fcfdff; position: sticky; top: 0; z-index: 20; }
+    .editor-panel-head strong { font-size: 12px; letter-spacing: .3px; }
+    .editor-panel-head span { color: var(--muted); font-size: 11px; }
+    #outlineList { padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .section-card { border: 1px solid var(--line); border-radius: 11px; background: white; overflow: hidden; transition: border-color .15s, box-shadow .15s, background .15s; }
+    .section-card:hover { border-color: #cbd7eb; }
+    .section-card.dragging { opacity: .48; border: 1px dashed var(--blue); }
+    .section-card.drop-target { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56,103,214,.1); }
+    .h2-row {
+      display: flex; align-items: center; gap: 8px; padding: 10px 11px; min-width: 0;
+      background: #fff;
+    }
+    .drag-handle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 31px; border: 0; background: transparent; color: #98a2b3; border-radius: 6px; cursor: grab; font-size: 16px; letter-spacing: -4px; padding-right: 4px; user-select: none; touch-action: none; }
+    .drag-handle:hover { background: #f1f5fb; color: #53657f; }
+    .drag-handle:active { cursor: grabbing; }
+    .level-badge { flex: 0 0 35px; display: inline-flex; justify-content: center; align-items: center; height: 23px; border-radius: 6px; background: #eaf0ff; color: #3058b2; font-size: 10px; font-weight: 800; letter-spacing: .2px; }
+    .level-badge.h3 { flex-basis: 35px; height: 21px; background: #f0f4fa; color: #68778e; }
+    .title-input { min-width: 50px; flex: 1 1 auto; width: 0; height: 36px; padding: 7px 10px; border: 1px solid #dfe5ee; border-radius: 8px; background: #fff; color: #202b3c; font-size: 13px; font-weight: 620; text-overflow: clip; }
+    .title-input::placeholder { color: #a0a9b7; font-weight: 450; }
+    .title-input:focus { background: #fff; }
+    .wordcount-wrap { display: flex; align-items: center; flex: 0 0 144px; min-width: 116px; gap: 6px; }
+    .wordcount-input { width: 100%; min-width: 0; height: 36px; padding: 7px 8px; border: 1px solid #dfe5ee; border-radius: 8px; color: #3e4a5d; background: #fbfcfe; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+    .wordcount-suffix { color: #8992a1; font-size: 10px; white-space: nowrap; }
+    .row-actions { display: flex; align-items: center; gap: 1px; flex: 0 0 auto; }
+    .h3-list { padding: 1px 11px 11px 59px; display: flex; flex-direction: column; gap: 6px; }
+    .h3-list.collapsed { display: none; }
+    .h3-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 6px 5px 5px; border: 1px solid #edf0f5; background: #fbfcff; border-radius: 9px; transition: border-color .15s, background .15s; }
+    .h3-row:hover { border-color: #d5dfef; background: #f9fbff; }
+    .h3-row.dragging { opacity: .45; }
+    .h3-row.drop-target { border-color: var(--blue); background: var(--blue-soft); }
+    .h3-row .title-input { height: 33px; font-weight: 500; background: transparent; border-color: transparent; }
+    .h3-row .title-input:focus { background: white; border-color: #9eb6ec; }
+    .section-card.drag-over-end::after { content: "松开以移动到这里"; display: block; padding: 9px 12px 10px 60px; color: var(--blue); font-size: 11px; background: var(--blue-soft); border-top: 1px dashed #93afea; }
+    .add-h3 { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1px dashed #cbd7eb; border-radius: 7px; background: white; color: var(--blue); font-size: 11px; font-weight: 650; }
+    .add-h3:hover { background: var(--blue-soft); border-color: #9bb4ed; }
+    .empty-state { padding: 46px 20px 43px; text-align: center; }
+    .empty-icon { display: grid; place-items: center; margin: 0 auto 12px; width: 46px; height: 46px; border-radius: 14px; background: var(--blue-soft); color: var(--blue); font-size: 24px; }
+    .empty-state h2 { margin: 0; font-size: 15px; }
+    .empty-state p { margin: 7px auto 17px; color: var(--muted); font-size: 12px; max-width: 360px; }
+    .export-panel { margin-top: 16px; overflow: hidden; }
+    .export-head { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .export-head strong { font-size: 12px; }
+    .export-head span { color: var(--muted); font-size: 11px; }
+    .export-body { padding: 13px; }
+    #outputPreview { display: block; width: 100%; min-height: 150px; resize: vertical; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fafbfd; color: #39465a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.8; white-space: pre; overflow: auto; }
+    .export-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .hint { color: var(--muted); font-size: 11px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); padding: 10px 14px; color: white; background: #18253b; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,.18); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .42); display: none; place-items: center; padding: 20px; z-index: 40; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(660px, 100%); border-radius: 15px; background: white; box-shadow: 0 25px 80px rgba(8, 20, 46, .24); overflow: hidden; }
+    .modal-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .modal-head h2 { margin: 0; font-size: 16px; }
+    .modal-content { padding: 18px 20px 20px; }
+    .modal-content p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    #importText { width: 100%; min-height: 270px; resize: vertical; border: 1px solid var(--line-strong); border-radius: 9px; padding: 12px; line-height: 1.7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 13px; }
+    .footer-note { color: #8a94a4; font-size: 11px; text-align: center; margin-top: 20px; }
+    @media (max-width: 700px) {
+      .app-shell { padding: 22px 12px 32px; }
+      .topbar { align-items: flex-start; }
+      h1 { font-size: 19px; }
+      .subtitle { max-width: 250px; }
+      .save-state { font-size: 0; gap: 0; padding-top: 4px; }
+      .save-dot { width: 9px; height: 9px; }
+      .intro-panel { padding: 16px; }
+      .intro-head { display: block; }
+      #outlineList { padding: 8px; }
+      .h2-row { gap: 5px; padding: 8px 6px; }
+      .h2-row .drag-handle { flex-basis: 18px; width: 18px; }
+      .level-badge { flex-basis: 29px; font-size: 9px; }
+      .wordcount-wrap { flex-basis: 103px; min-width: 90px; gap: 3px; }
+      .wordcount-suffix { display: none; }
+      .title-input { font-size: 12px; padding-inline: 7px; }
+      .btn-icon { width: 27px; height: 30px; }
+      .row-actions { gap: 0; }
+      .h3-list { padding-left: 29px; padding-right: 6px; }
+      .h3-row { gap: 5px; }
+      .h3-row .drag-handle { flex-basis: 18px; width: 18px; }
+      .h3-row .level-badge { flex-basis: 29px; }
+      .toolbar { align-items: stretch; }
+      .toolbar-left, .toolbar-right { width: 100%; }
+      .toolbar-left .btn, .toolbar-right .btn { flex: 1; }
+      .editor-panel-head { padding: 10px 12px; gap: 10px; }
+      .editor-head-copy { flex: 1 1 165px; align-items: flex-start; flex-direction: column; gap: 3px; }
+      .editor-panel-head .btn { min-height: 34px; padding: 8px 10px; }
+    }
+    @media (max-width: 420px) {
+      .editor-head-copy { flex-basis: 140px; }
+      .editor-panel-head .btn { font-size: 11px; padding-inline: 8px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand { gap: 9px; }
+      .wordcount-wrap { flex-basis: 80px; min-width: 70px; }
+      .wordcount-input { padding-inline: 4px; font-size: 11px; }
+      .h2-row { gap: 4px; }
+      .h2-row .title-input { min-width: 35px; }
+    }
+
+    /* Palette tokens are kept in one place for easier future color updates.
+       The original --text and white text colors are intentionally unchanged. */
+    :root {
+      --palette-deep-teal: #496580; /* primary slate blue */
+      --palette-teal: #BAFFF5;      /* mint */
+      --palette-pale-blue: #BADDFF; /* sky blue */
+      --palette-peach: #FFDBBB;     /* peach */
+      --palette-salmon: #E8C9A9;    /* softened peach accent */
+      --palette-text-teal: #3F566C;
+      --palette-muted-text: #63788C;
+      --palette-warm-text: #7A6048;
+
+      --bg: #F5FAFE;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F9FD;
+      /* --text intentionally stays at its original value. */
+      --muted: var(--palette-muted-text);
+      --line: #D7E4ED;
+      --line-strong: #C5D5E1;
+      --blue: #496580;
+      --blue-dark: #536D85;
+      --blue-soft: #F1F8FC;
+      --green: #496580;
+      --green-soft: #F0FAF8;
+      --red: #7A6048;
+      --red-soft: #FFF5EA;
+      --shadow: 0 8px 30px rgba(73, 101, 128, .07);
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(0, 109, 119, .2);
+      outline-offset: 1px;
+      border-color: var(--palette-deep-teal) !important;
+    }
+    .brand-mark {
+      background: linear-gradient(145deg, var(--palette-deep-teal), var(--palette-teal));
+      box-shadow: 0 5px 14px rgba(0, 109, 119, .2);
+    }
+    .save-dot { background: var(--palette-deep-teal); }
+
+    .panel { border-color: var(--palette-teal); background: var(--surface); }
+    .stat {
+      color: var(--palette-text-teal);
+      background: var(--palette-pale-blue);
+      border-color: var(--palette-teal);
+    }
+    .stat strong { color: var(--palette-deep-teal); }
+
+    .btn {
+      color: var(--palette-text-teal);
+      border-color: var(--palette-teal);
+      background: #ffffff;
+    }
+    .btn:hover {
+      background: var(--palette-pale-blue);
+      border-color: var(--palette-deep-teal);
+    }
+    .btn-primary {
+      color: white;
+      background: var(--palette-deep-teal);
+      border-color: var(--palette-deep-teal);
+    }
+    .btn-primary:hover {
+      color: white;
+      background: var(--palette-deep-teal);
+      border-color: var(--palette-teal);
+    }
+    .btn-danger:hover {
+      background: var(--palette-peach);
+      border-color: var(--palette-salmon);
+      color: var(--palette-warm-text);
+    }
+    .btn-icon { color: var(--palette-deep-teal); }
+    .btn-icon:hover {
+      background: var(--palette-pale-blue);
+      border-color: var(--palette-teal);
+      color: var(--palette-deep-teal);
+    }
+    .btn-icon.add { color: var(--palette-deep-teal); }
+    .btn-icon.delete:hover {
+      color: var(--palette-warm-text);
+      background: var(--palette-peach);
+      border-color: var(--palette-salmon);
+    }
+
+    .editor-panel-head {
+      background: var(--palette-pale-blue);
+      border-bottom-color: var(--palette-teal);
+      box-shadow: 0 5px 14px rgba(0, 109, 119, .10);
+    }
+    .editor-head-copy { gap: 12px; }
+    .editor-panel-head .btn { box-shadow: 0 2px 5px rgba(0, 109, 119, .10); }
+    .editor-panel-head .btn span { color: inherit; }
+
+    /* Desktop/tablet: a shared side-gutter action stack that never covers the outline. */
+    .quick-outline-actions {
+      position: fixed;
+      top: 50%;
+      z-index: 30;
+      width: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      transform: translateY(-50%);
+    }
+    .quick-outline-actions[hidden] { display: none !important; }
+    .quick-outline-actions button {
+      width: 104px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 7px;
+      border: 1px solid var(--palette-deep-teal);
+      border-radius: 12px;
+      color: #ffffff;
+      background: var(--palette-deep-teal);
+      box-shadow: 0 5px 15px rgba(0, 109, 119, .20);
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .15s, box-shadow .15s, transform .15s;
+    }
+    .quick-outline-actions button:hover {
+      background: #005a63;
+      box-shadow: 0 7px 19px rgba(0, 109, 119, .25);
+      transform: translateX(-2px);
+    }
+    .quick-outline-actions button:focus-visible {
+      outline: 3px solid rgba(0, 109, 119, .25);
+      outline-offset: 3px;
+    }
+    .quick-add-h2 span:first-child { font-size: 19px; line-height: 12px; }
+
+    /* Reserve a right-side lane when the viewport has no natural outer gutter. */
+    @media (min-width: 701px) and (max-width: 1359px) {
+      .app-shell { padding-right: 112px; }
+    }
+    @media (min-width: 701px) {
+      .editor-panel-head { position: static; box-shadow: none; }
+      .editor-panel-head #panelAddH2Btn { display: none; }
+    }
+    @media (max-width: 700px) {
+      .toolbar-left #addH2Btn { display: none; }
+      .editor-panel-head #panelAddH2Btn { display: inline-flex; }
+      .quick-add-h2 { display: none !important; }
+    }
+    .section-card { border-color: var(--palette-teal); background: #ffffff; }
+    .section-card:hover { border-color: var(--palette-deep-teal); }
+    .section-card.dragging { border-color: var(--palette-salmon); }
+    .section-card.drop-target {
+      border-color: var(--palette-deep-teal);
+      box-shadow: 0 0 0 3px rgba(0, 109, 119, .14);
+    }
+    .h2-row { background: #ffffff; }
+    .drag-handle { color: var(--palette-deep-teal); }
+    .drag-handle:hover {
+      background: var(--palette-pale-blue);
+      color: var(--palette-deep-teal);
+    }
+    .level-badge {
+      background: var(--palette-teal);
+      color: var(--palette-deep-teal);
+    }
+    .level-badge.h3 {
+      background: var(--palette-peach);
+      color: var(--palette-warm-text);
+    }
+    .title-input {
+      border-color: var(--palette-teal);
+      background: #ffffff;
+      color: var(--palette-text-teal);
+    }
+    .title-input::placeholder { color: var(--palette-muted-text); }
+    .title-input:focus { background: #ffffff; }
+    .wordcount-input {
+      border-color: var(--palette-teal);
+      color: var(--palette-text-teal);
+      background: var(--palette-pale-blue);
+    }
+    .wordcount-suffix { color: var(--palette-muted-text); }
+
+    .h3-row {
+      border-color: var(--palette-teal);
+      background: var(--palette-pale-blue);
+    }
+    .h3-row:hover {
+      border-color: var(--palette-salmon);
+      background: var(--palette-peach);
+    }
+    .h3-row.dragging { opacity: .45; }
+    .h3-row.drop-target {
+      border-color: var(--palette-deep-teal);
+      background: var(--palette-peach);
+    }
+    .h3-row .title-input { background: transparent; }
+    .h3-row .title-input:focus {
+      background: #ffffff;
+      border-color: var(--palette-deep-teal);
+    }
+    .section-card.drag-over-end::after {
+      color: var(--palette-deep-teal);
+      background: var(--palette-pale-blue);
+      border-top-color: var(--palette-salmon);
+    }
+    .add-h3 {
+      border-color: var(--palette-teal);
+      background: #ffffff;
+      color: var(--palette-deep-teal);
+    }
+    .add-h3:hover {
+      background: var(--palette-peach);
+      border-color: var(--palette-salmon);
+    }
+    .empty-icon {
+      background: var(--palette-teal);
+      color: var(--palette-deep-teal);
+    }
+
+    #outputPreview {
+      border-color: var(--palette-teal);
+      background: var(--palette-pale-blue);
+      color: var(--palette-text-teal);
+    }
+    .toast {
+      color: white;
+      background: var(--palette-deep-teal);
+      box-shadow: 0 8px 25px rgba(0, 109, 119, .2);
+    }
+    .modal-backdrop { background: rgba(0, 109, 119, .34); }
+    .modal { background: #ffffff; }
+    .modal-head { border-bottom-color: var(--palette-teal); }
+    #importText {
+      border-color: var(--palette-teal);
+      color: var(--text);
+      background: #ffffff;
+    }
+    #importText::placeholder { color: var(--palette-muted-text); }
+    .footer-note { color: var(--palette-muted-text); }
+
+    /* Smooth pointer-follow drag preview for both heading levels */
+    .section-card,
+    .h3-row {
+      transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                  border-color .15s, box-shadow .15s, background .15s;
+    }
+    .section-card.pointer-placeholder,
+    .h3-row.pointer-placeholder {
+      opacity: .32;
+      border: 1px dashed var(--palette-salmon) !important;
+      background: var(--palette-peach) !important;
+    }
+    .section-card.pointer-placeholder > *,
+    .h3-row.pointer-placeholder > * { visibility: hidden !important; }
+    .section-card.pointer-ghost,
+    .h3-row.pointer-ghost {
+      position: fixed !important;
+      z-index: 99999 !important;
+      margin: 0 !important;
+      pointer-events: none !important;
+      opacity: .97;
+      border-color: var(--palette-deep-teal) !important;
+      box-shadow: 0 18px 40px rgba(0, 109, 119, .22);
+      transition: none !important;
+      will-change: transform;
+    }
+  
+
+    /* Total suggested word count panel, placed between the editor and output preview. */
+    .wordcount-summary-panel {
+      margin-top: 12px;
+      padding: 15px 18px;
+      overflow: hidden;
+      border-color: var(--palette-teal);
+      background: linear-gradient(110deg, var(--palette-pale-blue) 0%, #ffffff 78%);
+    }
+    .wordcount-summary-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 22px;
+      flex-wrap: wrap;
+    }
+    .wordcount-summary-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 180px;
+      flex: 1 1 260px;
+    }
+    .wordcount-summary-eyebrow {
+      color: var(--palette-muted-text);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    .wordcount-summary-title {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .wordcount-summary-description {
+      color: var(--palette-muted-text);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .wordcount-summary-total {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid var(--palette-teal);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--palette-deep-teal);
+      font-variant-numeric: tabular-nums;
+    }
+    .wordcount-summary-total strong {
+      color: var(--palette-deep-teal);
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -.35px;
+    }
+    .wordcount-summary-total span {
+      color: var(--palette-muted-text);
+      font-size: 11px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .wordcount-summary-note {
+      flex: 1 0 100%;
+      margin-top: -4px;
+      color: var(--palette-muted-text);
+      font-size: 11px;
+    }
+    .wordcount-summary-note.incomplete { color: var(--palette-warm-text); }
+    @media (max-width: 520px) {
+      .wordcount-summary-panel { padding: 13px; }
+      .wordcount-summary-inner { gap: 10px; }
+      .wordcount-summary-copy { flex-basis: 150px; }
+      .wordcount-summary-total { padding: 8px 10px; }
+      .wordcount-summary-total strong { font-size: 18px; }
+      .wordcount-summary-actions { width: 100%; justify-content: space-between; }
+      .wordcount-clear-btn { flex: 0 0 auto; }
+    }
+
+    /* SEO slug generator */
+    .slug-panel {
+      margin: 0 0 16px;
+      padding: 15px 18px 13px;
+      border-color: var(--palette-teal);
+      background: linear-gradient(110deg, var(--palette-pale-blue) 0%, #ffffff 82%);
+    }
+    .slug-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .slug-panel-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .slug-panel-heading strong {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 760;
+    }
+    .slug-panel-heading span {
+      color: var(--palette-muted-text);
+      font-size: 11px;
+    }
+    .slug-auto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border: 1px solid var(--palette-teal);
+      border-radius: 999px;
+      color: var(--palette-deep-teal);
+      background: var(--palette-pale-blue);
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .slug-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: end;
+      gap: 12px;
+    }
+    .slug-field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 6px;
+    }
+    .slug-label {
+      color: var(--palette-text-teal);
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .slug-result-row {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 8px;
+    }
+    .slug-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--palette-teal);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--palette-text-teal);
+      font-size: 12px;
+    }
+    .slug-input::placeholder { color: var(--palette-muted-text); opacity: .8; }
+    .slug-input:focus { outline: 3px solid rgba(0, 109, 119, .14); border-color: var(--palette-deep-teal); }
+    .slug-output { background: var(--palette-pale-blue); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .slug-copy-btn { flex: 0 0 auto; min-width: 91px; height: 38px; }
+    .slug-help {
+      margin: 9px 0 0;
+      color: var(--palette-muted-text);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    @media (max-width: 700px) {
+      .slug-panel { padding: 13px; }
+      .slug-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+      .slug-copy-btn { min-width: 83px; padding-inline: 9px; }
+    }
+
+
+    /* New palette: pastel peach, sky blue, mint, and slate blue.
+       Hover/drag backgrounds intentionally use very close tints so headings
+       shift gently without high-contrast color jumps. --text and white text stay unchanged. */
+
+
+    body { background: var(--bg); }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(73, 101, 128, .16);
+      outline-offset: 1px;
+      border-color: #AFC3D3 !important;
+    }
+    .brand-mark {
+      background: linear-gradient(145deg, #496580, #5A758D);
+      box-shadow: 0 5px 14px rgba(73, 101, 128, .15);
+    }
+    .save-dot { background: #6C9C92; }
+    .panel { border-color: #D5E3EC; background: #FFFFFF; }
+    .stat { color: #526A80; background: #F4F9FD; border-color: #D5E3EC; }
+    .stat strong { color: #496580; }
+
+    .btn { color: #3F566C; border-color: #C8D8E4; background: #FFFFFF; }
+    .btn:hover { background: #F6FAFD; border-color: #B8CBD9; }
+    .btn-primary { color: white; background: #496580; border-color: #496580; }
+    .btn-primary:hover { color: white; background: #536D85; border-color: #536D85; }
+    .btn-danger:hover { background: #FFF5EA; border-color: #E8D3BD; color: #7A6048; }
+    .btn-icon { color: #657B8F; }
+    .btn-icon:hover { background: #F3F8FB; border-color: #D9E6EE; color: #496580; }
+    .btn-icon.add { color: #496580; }
+    .btn-icon.delete:hover { color: #7A6048; background: #FFF5EA; border-color: #E8D3BD; }
+
+    .editor-panel-head {
+      background: #F5FAFD;
+      border-bottom-color: #D7E5ED;
+      box-shadow: 0 4px 12px rgba(73, 101, 128, .06);
+    }
+    .editor-panel-head .btn { box-shadow: 0 2px 5px rgba(73, 101, 128, .08); }
+
+    .quick-outline-actions button {
+      background: #496580;
+      border-color: #496580;
+      color: white;
+      box-shadow: 0 5px 15px rgba(73, 101, 128, .14);
+    }
+    .quick-outline-actions button:hover {
+      background: #536D85;
+      border-color: #536D85;
+      box-shadow: 0 6px 16px rgba(73, 101, 128, .16);
+    }
+    .quick-outline-actions button:focus-visible {
+      outline: 3px solid rgba(73, 101, 128, .18);
+    }
+
+    /* H2 cards: hover and drag states use subtle tints close to the base surface. */
+    .section-card {
+      border-color: #D7E5ED;
+      background: #FFFFFF;
+      transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                  border-color .15s, box-shadow .15s, background .15s;
+    }
+    .section-card:hover { border-color: #C6D9E5; background: #FFFFFF; }
+    .section-card:hover .h2-row { background: #FBFDFF; }
+    .h2-row { background: #FFFFFF; }
+    .section-card.dragging {
+      opacity: .70;
+      border: 1px dashed #BFD3E0;
+      background: #F7FBFD;
+    }
+    .section-card.drop-target {
+      border-color: #BFD4E0;
+      background: #F9FCFE;
+      box-shadow: 0 0 0 2px rgba(73, 101, 128, .055);
+    }
+    .section-card.drop-target .h2-row { background: #F8FBFD; }
+    .drag-handle { color: #71869A; }
+    .drag-handle:hover { background: #F1F7FA; color: #496580; }
+
+    .level-badge { background: #EAF4FC; color: #496580; }
+    .level-badge.h3 { background: #FFF1E2; color: #7A6048; }
+    .title-input { border-color: #D4E2EC; background: #FFFFFF; color: #3F566C; }
+    .title-input::placeholder { color: #7C8FA0; }
+    .title-input:focus { background: #FFFFFF; border-color: #B9CDD9; }
+    .wordcount-input { border-color: #D4E2EC; color: #435B70; background: #F8FBFD; }
+    .wordcount-input:focus { border-color: #B9CDD9; outline-color: rgba(73, 101, 128, .13); }
+    .wordcount-suffix { color: #74889A; }
+
+    /* H3 hover/drop backgrounds intentionally differ only slightly from the resting tint. */
+    .h3-row {
+      border-color: #E0EBF1;
+      background: #F8FCFE;
+      transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                  border-color .15s, background .15s, box-shadow .15s;
+    }
+    .h3-row:hover { border-color: #D4E4EC; background: #F4F9FC; }
+    .h3-row.dragging { opacity: .70; background: #F6FAFC; }
+    .h3-row.drop-target {
+      border-color: #C8E0DC;
+      background: #F1FAF8;
+      box-shadow: 0 0 0 1px rgba(100, 157, 150, .05);
+    }
+    .h3-row .title-input { background: transparent; }
+    .h3-row .title-input:focus { background: #FFFFFF; border-color: #B9CDD9; }
+    .section-card.drag-over-end::after {
+      color: #496580;
+      background: #F2F9FC;
+      border-top-color: #C8DCE7;
+    }
+    .add-h3 { border-color: #D5E3EB; background: #FFFFFF; color: #496580; }
+    .add-h3:hover { background: #FFF8F1; border-color: #E8D7C4; }
+    .empty-icon { background: #EAF4FC; color: #496580; }
+
+    #outputPreview { border-color: #D5E3EB; background: #F8FBFD; color: #43596E; }
+    .toast { color: white; background: #496580; box-shadow: 0 8px 25px rgba(73, 101, 128, .16); }
+    .modal-backdrop { background: rgba(53, 76, 98, .28); }
+    .modal { background: #FFFFFF; }
+    .modal-head { border-bottom-color: #D5E3EB; }
+    #importText { border-color: #C8D8E4; color: var(--text); background: #FFFFFF; }
+    #importText::placeholder { color: #788D9E; }
+    .footer-note { color: #718497; }
+
+    /* During pointer-follow dragging, placeholders are soft and ghosts remain calm. */
+    .section-card.pointer-placeholder,
+    .h3-row.pointer-placeholder {
+      opacity: .68;
+      border: 1px dashed #C7DDD9 !important;
+      background: #F2FAF8 !important;
+      box-shadow: none !important;
+    }
+    .section-card.pointer-placeholder > *,
+    .h3-row.pointer-placeholder > * { visibility: hidden !important; }
+    .section-card.pointer-ghost,
+    .h3-row.pointer-ghost {
+      opacity: .98;
+      border-color: #C5D7E2 !important;
+      box-shadow: 0 12px 28px rgba(73, 101, 128, .13);
+    }
+    .section-card.pointer-ghost { background: #FFFFFF !important; }
+    .section-card.pointer-ghost .h2-row { background: #FFFFFF !important; }
+    .h3-row.pointer-ghost { background: #F8FCFE !important; }
+
+    /* Softer auxiliary panels: avoid a strong color jump across a gradient. */
+    .wordcount-summary-panel,
+    .slug-panel {
+      border-color: #D5E3EB;
+      background: linear-gradient(110deg, #F5FAFD 0%, #FFFFFF 84%);
+    }
+    .wordcount-summary-eyebrow,
+    .wordcount-summary-description,
+    .wordcount-summary-note,
+    .slug-panel-heading span,
+    .slug-help { color: #687E91; }
+    .wordcount-summary-note.incomplete { color: #85694F; }
+    .wordcount-summary-total { border-color: #D5E3EB; background: #FFFFFF; color: #496580; }
+    .wordcount-summary-total strong { color: #496580; }
+    .wordcount-summary-total span { color: #718699; }
+    .wordcount-summary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex: 0 0 auto;
+      flex-wrap: wrap;
+    }
+    .wordcount-clear-btn {
+      min-height: 34px;
+      padding: 7px 10px;
+      border-color: #D5E3EB;
+      background: #F8FBFD;
+      color: #496580;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .wordcount-clear-btn:hover {
+      border-color: #C8D8E4;
+      background: #F3F8FB;
+      color: #496580;
+    }
+    .slug-auto-badge { border-color: #D4E5ED; background: #F2F9FD; color: #496580; }
+    .slug-label { color: #496580; }
+    .slug-input { border-color: #D4E2EC; color: #3F566C; background: #FFFFFF; }
+    .slug-input::placeholder { color: #788D9E; }
+    .slug-input:focus { outline: 3px solid rgba(73, 101, 128, .12); border-color: #B9CDD9; }
+    .slug-output { background: #F5FAFD; }
+
+    @media (max-width: 700px) {
+      .editor-panel-head { background: #F5FAFD; }
+    }
+
+
+
+
+    /* New palette: charcoal, terracotta, muted teal, and warm cream.
+       Keep --text and literal white text unchanged. Hover/drag states use
+       near-neighbour tints to avoid sudden high-contrast color changes. */
+    :root {
+      --palette-ink: #231f20;
+      --palette-terracotta: #bb4430;
+      --palette-teal: #7ebdc2;
+      --palette-cream: #f3dfa2;
+      --palette-text-soft: #514744;
+      --palette-muted: #746965;
+      --palette-warm-muted: #806B5E;
+
+      --bg: #FBF8F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FCFAF4;
+      /* --text intentionally remains #172033. */
+      --muted: var(--palette-muted);
+      --line: #E5E1D6;
+      --line-strong: #D8D1C4;
+      --blue: var(--palette-terracotta);
+      --blue-dark: #A83D2B;
+      --blue-soft: #F8F3E8;
+      --green: #527E7D;
+      --green-soft: #EFF6F4;
+      --red: var(--palette-terracotta);
+      --red-soft: #FBF3ED;
+      --shadow: 0 8px 30px rgba(35, 31, 32, .055);
+    }
+
+    body { background: var(--bg); }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(126, 189, 194, .30);
+      outline-offset: 1px;
+      border-color: #91C2C4 !important;
+    }
+    .brand-mark {
+      background: linear-gradient(145deg, #231f20, #BB4430);
+      box-shadow: 0 5px 14px rgba(35, 31, 32, .16);
+    }
+    .save-dot { background: #648F8E; }
+
+    .panel { border-color: #DCE6E2; background: #FFFFFF; }
+    .stat {
+      color: #514744;
+      background: #F8F7F1;
+      border-color: #DCE6E2;
+    }
+    .stat strong { color: #231f20; }
+
+    .btn {
+      color: #3F3735;
+      border-color: #C9DDDA;
+      background: #FFFFFF;
+    }
+    .btn:hover {
+      background: #FBF9F2;
+      border-color: #B8D3D0;
+    }
+    .btn-primary {
+      color: white;
+      background: #BB4430;
+      border-color: #BB4430;
+    }
+    .btn-primary:hover {
+      color: white;
+      background: #A83D2B;
+      border-color: #A83D2B;
+    }
+    .btn-danger:hover {
+      background: #FBF4EC;
+      border-color: #E5CFC2;
+      color: #8C4D3F;
+    }
+    .btn-icon { color: #625653; }
+    .btn-icon:hover {
+      background: #F7F8F3;
+      border-color: #D7E5E1;
+      color: #496E70;
+    }
+    .btn-icon.add { color: #BB4430; }
+    .btn-icon.delete:hover {
+      color: #8C4D3F;
+      background: #FBF4EC;
+      border-color: #E5CFC2;
+    }
+
+    .editor-panel-head {
+      background: #F8F8F2;
+      border-bottom-color: #DCE6E2;
+      box-shadow: 0 4px 12px rgba(35, 31, 32, .045);
+    }
+    .editor-panel-head .btn { box-shadow: 0 2px 5px rgba(35, 31, 32, .06); }
+
+    .quick-outline-actions button {
+      background: #BB4430;
+      border-color: #BB4430;
+      color: white;
+      box-shadow: 0 5px 15px rgba(187, 68, 48, .16);
+    }
+    .quick-outline-actions button:hover {
+      background: #A83D2B;
+      border-color: #A83D2B;
+      box-shadow: 0 6px 16px rgba(187, 68, 48, .18);
+    }
+    .quick-outline-actions button:focus-visible {
+      outline: 3px solid rgba(126, 189, 194, .34);
+    }
+
+    /* H2 cards: the hover/drop backgrounds stay very close to white. */
+    .section-card {
+      border-color: #DCE6E2;
+      background: #FFFFFF;
+      transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                  border-color .15s, box-shadow .15s, background .15s;
+    }
+    .section-card:hover {
+      border-color: #D2E1DD;
+      background: #FEFDF9;
+    }
+    .section-card:hover .h2-row { background: #FEFDF9; }
+    .h2-row { background: #FFFFFF; }
+    .section-card.dragging {
+      opacity: .72;
+      border: 1px dashed #C8DCD8;
+      background: #FAFAF5;
+    }
+    .section-card.drop-target {
+      border-color: #C7DAD6;
+      background: #FCFAF4;
+      box-shadow: 0 0 0 2px rgba(126, 189, 194, .10);
+    }
+    .section-card.drop-target .h2-row { background: #FCFAF5; }
+    .drag-handle { color: #827873; }
+    .drag-handle:hover { background: #F6F8F4; color: #496E70; }
+
+    .level-badge { background: #EAF3F1; color: #456969; }
+    .level-badge.h3 { background: #FAF5E8; color: #75584B; }
+    .title-input {
+      border-color: #D6E3DF;
+      background: #FFFFFF;
+      color: #3C3432;
+    }
+    .title-input::placeholder { color: #897F79; }
+    .title-input:focus { background: #FFFFFF; border-color: #BFD7D3; }
+    .wordcount-input {
+      border-color: #D6E3DF;
+      color: #514744;
+      background: #FAFAF6;
+    }
+    .wordcount-input:focus {
+      border-color: #BFD7D3;
+      outline-color: rgba(126, 189, 194, .20);
+    }
+    .wordcount-suffix { color: #847A74; }
+
+    /* H3 row states differ by only a small amount from their resting tint. */
+    .h3-row {
+      border-color: #E0EAE7;
+      background: #F7FAF8;
+      transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                  border-color .15s, background .15s, box-shadow .15s;
+    }
+    .h3-row:hover { border-color: #D8E6E2; background: #F3F8F6; }
+    .h3-row.dragging { opacity: .72; background: #F4F8F6; }
+    .h3-row.drop-target {
+      border-color: #CFE0DC;
+      background: #F0F6F4;
+      box-shadow: 0 0 0 1px rgba(126, 189, 194, .07);
+    }
+    .h3-row .title-input { background: transparent; }
+    .h3-row .title-input:focus {
+      background: #FFFFFF;
+      border-color: #BFD7D3;
+    }
+    .section-card.drag-over-end::after {
+      color: #496E70;
+      background: #F8F8F2;
+      border-top-color: #D8E2D6;
+    }
+    .add-h3 {
+      border-color: #D6E3DF;
+      background: #FFFFFF;
+      color: #9A493A;
+    }
+    .add-h3:hover {
+      background: #F8F7F0;
+      border-color: #C9DCD7;
+    }
+    .empty-icon { background: #EAF3F1; color: #496E70; }
+
+    #outputPreview {
+      border-color: #DCE6E2;
+      background: #FAFAF6;
+      color: #514744;
+    }
+    .toast {
+      color: white;
+      background: #231f20;
+      box-shadow: 0 8px 25px rgba(35, 31, 32, .16);
+    }
+    .modal-backdrop { background: rgba(35, 31, 32, .30); }
+    .modal { background: #FFFFFF; }
+    .modal-head { border-bottom-color: #DCE6E2; }
+    #importText { border-color: #C9DDDA; color: var(--text); background: #FFFFFF; }
+    #importText::placeholder { color: #897F79; }
+    .footer-note { color: #746965; }
+
+    /* Pointer-follow placeholders and ghosts keep a calm, low-contrast surface. */
+    .section-card.pointer-placeholder,
+    .h3-row.pointer-placeholder {
+      opacity: .70;
+      border: 1px dashed #CFE0DC !important;
+      background: #F4F8F5 !important;
+      box-shadow: none !important;
+    }
+    .section-card.pointer-placeholder > *,
+    .h3-row.pointer-placeholder > * { visibility: hidden !important; }
+    .section-card.pointer-ghost,
+    .h3-row.pointer-ghost {
+      opacity: .98;
+      border-color: #C9DAD6 !important;
+      box-shadow: 0 12px 28px rgba(35, 31, 32, .12);
+    }
+    .section-card.pointer-ghost { background: #FFFFFF !important; }
+    .section-card.pointer-ghost .h2-row { background: #FFFFFF !important; }
+    .h3-row.pointer-ghost { background: #F7FAF8 !important; }
+
+    /* Supporting panels and slug generator. */
+    .wordcount-summary-panel,
+    .slug-panel {
+      border-color: #DCE6E2;
+      background: linear-gradient(110deg, #F8F8F2 0%, #FFFFFF 84%);
+    }
+    .wordcount-summary-eyebrow,
+    .wordcount-summary-description,
+    .wordcount-summary-note,
+    .slug-panel-heading span,
+    .slug-help { color: #746965; }
+    .wordcount-summary-note.incomplete { color: #8C5C4C; }
+    .wordcount-summary-total {
+      border-color: #D6E3DF;
+      background: #FFFFFF;
+      color: #9A493A;
+    }
+    .wordcount-summary-total strong { color: #9A493A; }
+    .wordcount-summary-total span { color: #746965; }
+    .wordcount-clear-btn {
+      border-color: #D6E3DF;
+      background: #FAFAF6;
+      color: #72554B;
+    }
+    .wordcount-clear-btn:hover {
+      border-color: #C9DCD7;
+      background: #F5F8F4;
+      color: #72554B;
+    }
+    .slug-auto-badge {
+      border-color: #D6E3DF;
+      background: #F4F8F5;
+      color: #496E70;
+    }
+    .slug-label { color: #514744; }
+    .slug-input {
+      border-color: #D6E3DF;
+      color: #3C3432;
+      background: #FFFFFF;
+    }
+    .slug-input::placeholder { color: #897F79; }
+    .slug-input:focus {
+      outline: 3px solid rgba(126, 189, 194, .22);
+      border-color: #AFCFCB;
+    }
+    .slug-output { background: #F7FAF8; }
+
+    @media (max-width: 700px) {
+      .editor-panel-head { background: #F8F8F2; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">O</div>
+        <div>
+          <h1>SEO Outline Studio</h1>
+          <div class="subtitle">Organize your H2s, nest H3s, and export a writer-ready outline.</div>
+        </div>
+      </div>
+      <div class="save-state" title="Your outline is saved in this browser"><span class="save-dot"></span><span id="saveStatus">Saved locally</span></div>
+    </header>
+
+    <section class="panel intro-panel">
+      <div class="intro-head">
+        <div>
+          <h2 class="intro-title">Outline editor</h2>
+          <p class="intro-help">Drag H2 sections to reorder them. Use the + button to add H3s. Word-count guidance is a separate field and won't become part of the heading itself.</p>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span class="stat"><strong id="h2Count">6</strong> H2 sections</span>
+        <span class="stat"><strong id="h3Count">4</strong> H3 subsections</span>
+        <span class="stat">H3s move with their H2</span>
+      </div>
+    </section>
+
+    <section class="panel slug-panel" aria-labelledby="slugPanelTitle">
+      <div class="slug-panel-head">
+        <div class="slug-panel-heading">
+          <strong id="slugPanelTitle">SEO slug generator</strong>
+          <span>Turn a main keyword or page title into a URL-friendly slug.</span>
+        </div>
+        <span class="slug-auto-badge"><span aria-hidden="true">✦</span> Live</span>
+      </div>
+      <div class="slug-grid">
+        <label class="slug-field" for="slugSourceInput">
+          <span class="slug-label">Main keyword or title</span>
+          <input id="slugSourceInput" class="slug-input" type="text" autocomplete="off" placeholder="e.g. early signs of a male std" />
+        </label>
+        <div class="slug-field">
+          <label class="slug-label" for="slugOutput">Generated slug</label>
+          <div class="slug-result-row">
+            <input id="slugOutput" class="slug-input slug-output" type="text" readonly spellcheck="false" placeholder="your-keyword-or-title" aria-label="Generated URL slug" />
+            <button class="btn btn-primary slug-copy-btn" id="copySlugBtn" type="button">Copy slug</button>
+          </div>
+        </div>
+      </div>
+      <p class="slug-help">Automatically lowercases text, removes unnecessary punctuation, and uses hyphens between words. Your source text is saved in this browser.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-primary" id="addH2Btn" type="button"><span style="font-size:18px;line-height:12px">+</span> Add H2</button>
+        <button class="btn" id="importBtn" type="button">↳ Import outline</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-quiet" id="clearBtn" type="button">Clear outline</button>
+        <button class="btn" id="exportBtn" type="button">↓ Export .txt</button>
+        <button class="btn btn-primary" id="copyBtn" type="button">▢ Copy outline</button>
+      </div>
+    </div>
+
+    <section class="panel editor-panel" aria-label="Editable outline">
+      <div class="editor-panel-head">
+        <div class="editor-head-copy">
+          <strong>STRUCTURE</strong>
+          <span>Grab ⋮⋮ to drag · H2 word counts are optional</span>
+        </div>
+        <button class="btn btn-primary" id="panelAddH2Btn" type="button"><span style="font-size:18px;line-height:12px">+</span> Add H2</button>
+      </div>
+      <div id="outlineList"></div>
+    </section>
+
+    <section class="panel wordcount-summary-panel" aria-labelledby="wordCountSummaryTitle">
+      <div class="wordcount-summary-inner">
+        <div class="wordcount-summary-copy">
+          <span class="wordcount-summary-eyebrow">WORD COUNT</span>
+          <strong class="wordcount-summary-title" id="wordCountSummaryTitle">Total suggested word count</strong>
+          <span class="wordcount-summary-description">Adds together the suggested word-count ranges entered for each H2.</span>
+        </div>
+        <div class="wordcount-summary-actions">
+          <div class="wordcount-summary-total" aria-live="polite" aria-atomic="true">
+            <strong id="wordCountTotal">—</strong>
+            <span>words</span>
+          </div>
+          <button class="btn wordcount-clear-btn" id="clearWordCountsBtn" type="button" title="Clear the suggested word count from every H2" aria-label="Clear all H2 word-count settings">Clear all word counts</button>
+        </div>
+        <div class="wordcount-summary-note" id="wordCountSummaryNote">Add a numeric word-count range to calculate the total.</div>
+      </div>
+    </section>
+
+    <section class="panel export-panel">
+      <div class="export-head">
+        <div>
+          <strong>Plain-text output</strong><br />
+          <span>Live preview of what will be copied or exported</span>
+        </div>
+        <span>H3 indentation uses a real TAB</span>
+      </div>
+      <div class="export-body">
+        <textarea id="outputPreview" readonly spellcheck="false" aria-label="Plain text outline preview"></textarea>
+        <div class="export-foot">
+          <span class="hint">The full heading is exported, even if the input only shows part of a long title.</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="selectPreviewBtn" type="button">Select text</button>
+            <button class="btn btn-primary" id="copyPreviewBtn" type="button">Copy text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="footer-note">Your outline is stored in this browser only. Export a .txt file to keep a portable copy.</div>
+  </main>
+
+  <div class="quick-outline-actions" id="quickOutlineActions" hidden aria-label="Outline quick actions">
+    <button class="quick-add-h2" id="quickAddH2Btn" type="button" title="Add a new H2 section" aria-label="Add a new H2 section">
+      <span aria-hidden="true">+</span><span>Add H2</span>
+    </button>
+    <button class="quick-copy-outline" id="quickCopyOutlineBtn" type="button" title="Copy the formatted outline" aria-label="Copy the formatted outline">
+      <span aria-hidden="true">▢</span><span>Copy outline</span>
+    </button>
+  </div>
+
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="importTitle">Import an existing outline</h2>
+        <button class="btn-icon" id="closeImportBtn" type="button" aria-label="Close import dialog">×</button>
+      </div>
+      <div class="modal-content">
+        <p>Paste text using <strong>H2:</strong> and <strong>H3:</strong> labels. H3 lines will be nested under the most recent H2. Word counts such as “(about 120–150 words)” are detected automatically.</p>
+        <textarea id="importText" placeholder="H2: Introduction (about 100–150 words)&#10;H2: What Risks Should You Know About?&#10;&#9;H3: Fake Profiles&#10;&#9;H3: Romance Scams"></textarea>
+        <div class="modal-foot">
+          <button class="btn" id="cancelImportBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="confirmImportBtn" type="button">Import outline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'seo-outline-studio-v1';
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const makeId = () => 'n' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      const sampleOutline = () => ([
+        { id: makeId(), title: 'Introduction', wordCount: '100–150', collapsed: false, children: [] },
+        { id: makeId(), title: 'What Risks Should You Know About on Bumble?', wordCount: '250–300', collapsed: false, children: [
+          { id: makeId(), title: 'Fake Profiles and Catfishing' },
+          { id: makeId(), title: 'Romance Scams and Financial Fraud' },
+          { id: makeId(), title: 'Privacy Risks and Personal Information Exposure' },
+          { id: makeId(), title: 'Harassment and Offline Dating Risks' }
+        ]},
+        { id: makeId(), title: 'What Are the Red Flags of a Suspicious Bumble Match?', wordCount: '', collapsed: false, children: [] },
+        { id: makeId(), title: 'What Safety Features Does Bumble Offer?', wordCount: '200–250', collapsed: false, children: [] },
+        { id: makeId(), title: 'How to Check a Match Before You Meet', wordCount: '250–350', collapsed: false, children: [] },
+        { id: makeId(), title: 'Conclusion', wordCount: '80–100', collapsed: false, children: [] }
+      ]);
+
+      let outline = [];
+      let dragged = null;
+      let toastTimer = null;
+      let saveTimer = null;
+      const listEl = $('#outlineList');
+      const previewEl = $('#outputPreview');
+
+      function normalizeWordCount(value) {
+        return String(value || '').trim()
+          .replace(/^\(?\s*about\s+/i, '')
+          .replace(/\s*words?\s*\)?$/i, '')
+          .replace(/^\(|\)$/g, '')
+          .trim();
+      }
+      function cleanTitle(value) {
+        return String(value || '').replace(/^\*\*|\*\*$/g, '').replace(/\s+$/, '').trim();
+      }
+      function plainText() {
+        const lines = [];
+        outline.forEach(section => {
+          const title = String(section.title || '').trim();
+          const count = normalizeWordCount(section.wordCount);
+          if (title) lines.push(`H2: ${title}${count ? ` (about ${count} words)` : ''}`);
+          (section.children || []).forEach(child => {
+            const childTitle = String(child.title || '').trim();
+            if (childTitle) lines.push(`\tH3: ${childTitle}`);
+          });
+        });
+        return lines.join('\n');
+      }
+      function parseWordCountRange(value) {
+        const normalized = normalizeWordCount(value).replace(/,/g, '').trim();
+        if (!normalized) return null;
+        const matches = normalized.match(/\d+/g);
+        if (!matches || !matches.length) return null;
+        const numbers = matches.slice(0, 2).map(Number);
+        if (!numbers.every(Number.isFinite)) return null;
+        const min = Math.min(...numbers);
+        const max = Math.max(...numbers);
+        const openEnded = /(?:\+|\bat least\b|\bor more\b|\band up\b)/i.test(normalized);
+        return { min, max: openEnded ? null : max };
+      }
+
+      function updateWordCountSummary() {
+        const totalEl = $('#wordCountTotal');
+        const noteEl = $('#wordCountSummaryNote');
+        let minTotal = 0;
+        let maxTotal = 0;
+        let included = 0;
+        let hasOpenEndedRange = false;
+
+        outline.forEach(section => {
+          const range = parseWordCountRange(section.wordCount);
+          if (!range) return;
+          included += 1;
+          minTotal += range.min;
+          if (range.max === null) hasOpenEndedRange = true;
+          else maxTotal += range.max;
+        });
+
+        const totalSections = outline.length;
+        const missing = totalSections - included;
+        if (!included) {
+          totalEl.textContent = '—';
+          noteEl.textContent = totalSections
+            ? `No numeric word-count suggestions yet · ${totalSections} H2 section${totalSections === 1 ? '' : 's'} not counted.`
+            : 'Add H2 sections and enter their suggested word counts to calculate a total.';
+          noteEl.classList.toggle('incomplete', totalSections > 0);
+          return;
+        }
+
+        const fmt = n => n.toLocaleString();
+        if (hasOpenEndedRange) {
+          totalEl.textContent = `${fmt(minTotal)}+`;
+        } else if (minTotal === maxTotal) {
+          totalEl.textContent = fmt(minTotal);
+        } else {
+          totalEl.textContent = `${fmt(minTotal)}–${fmt(maxTotal)}`;
+        }
+
+        if (missing > 0) {
+          noteEl.textContent = `Includes ${included} of ${totalSections} H2 sections · ${missing} section${missing === 1 ? '' : 's'} without a numeric word-count suggestion ${missing === 1 ? 'is' : 'are'} not included.`;
+          noteEl.classList.add('incomplete');
+        } else {
+          noteEl.textContent = `Includes all ${totalSections} H2 section${totalSections === 1 ? '' : 's'}.`;
+          noteEl.classList.remove('incomplete');
+        }
+      }
+
+      function updatePreview() { previewEl.value = plainText(); }
+      function updateStats() {
+        $('#h2Count').textContent = outline.length;
+        $('#h3Count').textContent = outline.reduce((sum, section) => sum + (section.children || []).length, 0);
+      }
+      function persist() {
+        $('#saveStatus').textContent = 'Saving…';
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(outline));
+            $('#saveStatus').textContent = 'Saved locally';
+          } catch (error) {
+            $('#saveStatus').textContent = 'Storage unavailable';
+          }
+        }, 120);
+      }
+      function updateAfterEdit() {
+        updatePreview();
+        updateStats();
+        updateWordCountSummary();
+        persist();
+      }
+      function showToast(message) {
+        const el = $('#toast');
+        el.textContent = message;
+        el.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => el.classList.remove('show'), 2200);
+      }
+      function button(label, className, title, action) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = className;
+        btn.textContent = label;
+        if (title) { btn.title = title; btn.setAttribute('aria-label', title); }
+        if (action) btn.addEventListener('click', action);
+        return btn;
+      }
+      function makeInput(value, className, placeholder, ariaLabel, onInput) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = className;
+        input.value = value || '';
+        input.placeholder = placeholder || '';
+        input.setAttribute('aria-label', ariaLabel);
+        input.autocomplete = 'off';
+        input.addEventListener('input', event => onInput(event.currentTarget.value));
+        return input;
+      }
+      function render(focusId = null) {
+        listEl.replaceChildren();
+        if (!outline.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const icon = document.createElement('div'); icon.className = 'empty-icon'; icon.textContent = '＋';
+          const heading = document.createElement('h2'); heading.textContent = 'Start building your outline';
+          const message = document.createElement('p'); message.textContent = 'Add an H2 section, then use its + button to add nested H3 subsections. You can also import an existing text outline.';
+          empty.append(icon, heading, message);
+          listEl.append(empty);
+        }
+        outline.forEach(section => {
+          const card = document.createElement('div');
+          card.className = 'section-card';
+          card.dataset.sectionId = section.id;
+          card.addEventListener('dragover', event => {
+            if (!dragged || dragged.type !== 'h2' || dragged.id === section.id) return;
+            event.preventDefault();
+            card.classList.add('drop-target');
+          });
+          card.addEventListener('dragleave', event => {
+            if (!card.contains(event.relatedTarget)) card.classList.remove('drop-target');
+          });
+          card.addEventListener('drop', event => {
+            if (!dragged || dragged.type !== 'h2') return;
+            event.preventDefault(); event.stopPropagation();
+            const fromIndex = outline.findIndex(item => item.id === dragged.id);
+            const toIndex = outline.findIndex(item => item.id === section.id);
+            if (fromIndex >= 0 && toIndex >= 0 && fromIndex !== toIndex) {
+              const rect = card.getBoundingClientRect();
+              let insertIndex = toIndex + (event.clientY >= rect.top + rect.height / 2 ? 1 : 0);
+              const [moved] = outline.splice(fromIndex, 1);
+              if (fromIndex < insertIndex) insertIndex -= 1;
+              outline.splice(Math.max(0, Math.min(insertIndex, outline.length)), 0, moved);
+              persist(); render(); showToast('H2 section moved');
+            }
+            clearDragStyles(); dragged = null;
+          });
+
+          const row = document.createElement('div'); row.className = 'h2-row';
+          const handle = button('⋮⋮', 'drag-handle', 'Drag to reorder this H2 and its H3s');
+          handle.draggable = true;
+          handle.addEventListener('dragstart', event => {
+            dragged = { type: 'h2', id: section.id };
+            event.dataTransfer.effectAllowed = 'move';
+            try { event.dataTransfer.setData('text/plain', section.id); } catch (_) {}
+            window.setTimeout(() => card.classList.add('dragging'), 0);
+          });
+          handle.addEventListener('dragend', () => { dragged = null; clearDragStyles(); });
+          const badge = document.createElement('span'); badge.className = 'level-badge'; badge.textContent = 'H2';
+          const titleInput = makeInput(section.title, 'title-input', 'Enter H2 title…', 'H2 title', value => { section.title = value; updateAfterEdit(); });
+          const wordWrap = document.createElement('div'); wordWrap.className = 'wordcount-wrap';
+          const wordInput = makeInput(section.wordCount, 'wordcount-input', '120–150', 'Suggested word count for this H2', value => { section.wordCount = value; updateAfterEdit(); });
+          wordInput.inputMode = 'text';
+          wordWrap.append(wordInput);
+          const suffix = document.createElement('span'); suffix.className = 'wordcount-suffix'; suffix.textContent = 'words'; wordWrap.append(suffix);
+          const actions = document.createElement('div'); actions.className = 'row-actions';
+          actions.append(
+            button('+', 'btn-icon add', 'Add an H3 under this H2', () => addH3(section.id)),
+            button(section.collapsed ? '⌄' : '⌃', 'btn-icon', section.collapsed ? 'Expand H3s' : 'Collapse H3s', () => { section.collapsed = !section.collapsed; persist(); render(); }),
+            button('×', 'btn-icon delete', 'Delete this H2 and its H3s', () => deleteH2(section.id))
+          );
+          row.append(handle, badge, titleInput, wordWrap, actions);
+          card.append(row);
+
+          const childList = document.createElement('div');
+          childList.className = 'h3-list' + (section.collapsed ? ' collapsed' : '');
+          childList.dataset.parentId = section.id;
+          (section.children || []).forEach(child => {
+            const childRow = document.createElement('div'); childRow.className = 'h3-row'; childRow.dataset.childId = child.id;
+            childRow.addEventListener('dragover', event => {
+              if (!dragged || dragged.type !== 'h3' || dragged.parentId !== section.id || dragged.id === child.id) return;
+              event.preventDefault(); event.stopPropagation(); childRow.classList.add('drop-target');
+            });
+            childRow.addEventListener('dragleave', event => {
+              if (!childRow.contains(event.relatedTarget)) childRow.classList.remove('drop-target');
+            });
+            childRow.addEventListener('drop', event => {
+              if (!dragged || dragged.type !== 'h3' || dragged.parentId !== section.id) return;
+              event.preventDefault(); event.stopPropagation();
+              const children = section.children;
+              const from = children.findIndex(item => item.id === dragged.id);
+              const to = children.findIndex(item => item.id === child.id);
+              if (from >= 0 && to >= 0 && from !== to) {
+                const [moved] = children.splice(from, 1); children.splice(to, 0, moved);
+                persist(); render(); showToast('H3 subsection moved');
+              }
+              clearDragStyles(); dragged = null;
+            });
+            const h3Handle = button('⋮⋮', 'drag-handle', 'Drag to reorder this H3');
+            h3Handle.draggable = true;
+            h3Handle.addEventListener('dragstart', event => {
+              dragged = { type: 'h3', id: child.id, parentId: section.id };
+              event.dataTransfer.effectAllowed = 'move';
+              try { event.dataTransfer.setData('text/plain', child.id); } catch (_) {}
+              window.setTimeout(() => childRow.classList.add('dragging'), 0);
+            });
+            h3Handle.addEventListener('dragend', () => { dragged = null; clearDragStyles(); });
+            const h3Badge = document.createElement('span'); h3Badge.className = 'level-badge h3'; h3Badge.textContent = 'H3';
+            const h3Input = makeInput(child.title, 'title-input', 'Enter H3 title…', 'H3 title', value => { child.title = value; updateAfterEdit(); });
+            childRow.append(h3Handle, h3Badge, h3Input, button('×', 'btn-icon delete', 'Delete this H3', () => deleteH3(section.id, child.id)));
+            childList.append(childRow);
+          });
+          if (!section.collapsed) {
+            const addH3Button = button('+ Add H3 under this section', 'add-h3', '', () => addH3(section.id));
+            childList.append(addH3Button);
+          }
+          card.append(childList);
+          listEl.append(card);
+        });
+        updateStats(); updatePreview(); updateWordCountSummary();
+        if (focusId) {
+          const target = listEl.querySelector(`[data-focus-id="${focusId}"]`);
+          if (target) { target.focus(); target.select?.(); }
+        }
+      }
+      function clearDragStyles() {
+        $$('.section-card.dragging, .section-card.drop-target, .h3-row.dragging, .h3-row.drop-target').forEach(el => el.classList.remove('dragging', 'drop-target'));
+      }
+      function addH2() {
+        const section = { id: makeId(), title: '', wordCount: '', collapsed: false, children: [] };
+        outline.push(section); persist(); render();
+        const input = listEl.querySelector(`[data-section-id="${section.id}"] .h2-row .title-input`);
+        if (input) { input.focus(); }
+      }
+      function addH3(sectionId) {
+        const section = outline.find(item => item.id === sectionId);
+        if (!section) return;
+        section.collapsed = false;
+        const child = { id: makeId(), title: '' };
+        section.children.push(child); persist(); render();
+        const input = listEl.querySelector(`[data-child-id="${child.id}"] .title-input`);
+        if (input) input.focus();
+      }
+      function deleteH2(sectionId) {
+        const section = outline.find(item => item.id === sectionId);
+        if (!section) return;
+        if (!window.confirm(`Delete “${section.title || 'Untitled H2'}” and its ${(section.children || []).length} H3 subsection(s)?`)) return;
+        outline = outline.filter(item => item.id !== sectionId); persist(); render(); showToast('H2 section deleted');
+      }
+      function deleteH3(sectionId, childId) {
+        const section = outline.find(item => item.id === sectionId);
+        if (!section) return;
+        section.children = section.children.filter(item => item.id !== childId); persist(); render(); showToast('H3 subsection deleted');
+      }
+      function openImport() {
+        $('#importModal').classList.add('open');
+        window.setTimeout(() => $('#importText').focus(), 40);
+      }
+      function closeImport() { $('#importModal').classList.remove('open'); }
+      function importOutline(raw) {
+        const lines = String(raw || '').split(/\r?\n/);
+        const parsed = [];
+        let current = null;
+        for (let rawLine of lines) {
+          let line = rawLine.replace(/\u00a0/g, ' ').trim();
+          line = line.replace(/^\*\*/, '').replace(/\*\*$/, '').trim();
+          if (!line) continue;
+          line = line.replace(/\s+&#x20;\s*$/i, '').replace(/\s+&#9;\s*$/i, '').trim();
+          const h2Match = line.match(/^H2\s*:\s*(.*)$/i);
+          const h3Match = line.match(/^H3\s*:\s*(.*)$/i);
+          if (h2Match) {
+            let title = cleanTitle(h2Match[1]);
+            let wordCount = '';
+            const countMatch = title.match(/\s*\(\s*about\s+(.+?)\s+words?\s*\)\s*$/i);
+            if (countMatch) { wordCount = normalizeWordCount(countMatch[1]); title = title.slice(0, countMatch.index).trim(); }
+            current = { id: makeId(), title, wordCount, collapsed: false, children: [] };
+            parsed.push(current);
+          } else if (h3Match) {
+            if (!current) {
+              current = { id: makeId(), title: 'Imported outline', wordCount: '', collapsed: false, children: [] };
+              parsed.push(current);
+            }
+            current.children.push({ id: makeId(), title: cleanTitle(h3Match[1]) });
+          }
+        }
+        return parsed;
+      }
+      async function copyText(text) {
+        if (!text.trim()) { showToast('There is no outline to copy yet'); return; }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = text; temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed'; temp.style.opacity = '0'; temp.style.pointerEvents = 'none';
+            document.body.append(temp); temp.select();
+            const ok = document.execCommand('copy'); temp.remove();
+            if (!ok) throw new Error('Copy command unavailable');
+          }
+          showToast('Outline copied to clipboard');
+        } catch (error) {
+          previewEl.focus(); previewEl.select();
+          showToast('Clipboard access was blocked. The text is selected for manual copying.');
+        }
+      }
+
+      async function copyFormattedOutline() {
+        if (!plainText().trim()) {
+          showToast('There is no outline to copy yet');
+          return;
+        }
+        const escapeHtml = value => String(value || '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[ch]);
+        const parts = [];
+        outline.forEach(section => {
+          const title = String(section.title || '').trim();
+          if (!title) return;
+          const count = normalizeWordCount(section.wordCount);
+          const wordCount = count ? ` (about ${escapeHtml(count)} words)` : '';
+          parts.push(`<p style="margin:0 0 6px 0;"><strong>H2: ${escapeHtml(title)}${wordCount}</strong></p>`);
+          (section.children || []).forEach(child => {
+            const childTitle = String(child.title || '').trim();
+            if (childTitle) {
+              parts.push(`<p style="margin:0 0 6px 24px;"><strong>H3: ${escapeHtml(childTitle)}</strong></p>`);
+            }
+          });
+        });
+        const html = `<html><body>${parts.join('\n')}</body></html>`;
+        const text = plainText();
+        try {
+          if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({
+              'text/html': new Blob([html], { type: 'text/html' }),
+              'text/plain': new Blob([text], { type: 'text/plain' })
+            })]);
+            showToast('Bold outline copied — paste into Word or Google Docs');
+            return;
+          }
+          throw new Error('Rich clipboard API unavailable');
+        } catch (error) {
+          try {
+            const temp = document.createElement('div');
+            temp.contentEditable = 'true';
+            temp.innerHTML = parts.join('');
+            temp.style.cssText = 'position:fixed;left:-10000px;top:0;opacity:0;';
+            document.body.appendChild(temp);
+            const range = document.createRange();
+            range.selectNodeContents(temp);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            const ok = document.execCommand('copy');
+            selection.removeAllRanges();
+            temp.remove();
+            if (!ok) throw new Error('Rich-text copy failed');
+            showToast('Bold outline copied');
+          } catch (fallbackError) {
+            await copyText(text);
+            showToast('Copied as plain text; bold formatting may not be retained');
+          }
+        }
+      }
+
+      function exportText() {
+        const text = plainText();
+        if (!text.trim()) { showToast('Add an outline before exporting'); return; }
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url; anchor.download = 'seo-outline.txt'; document.body.append(anchor); anchor.click(); anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('TXT file exported');
+      }
+      function clearOutline() {
+        if (!outline.length) { showToast('The outline is already empty'); return; }
+        if (!window.confirm('Clear the entire outline? This will remove all H2s, H3s, and word counts.')) return;
+        outline = []; persist(); render(); showToast('Outline cleared');
+      }
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              return parsed.map(section => ({
+                id: section.id || makeId(), title: section.title || '', wordCount: section.wordCount || '',
+                collapsed: Boolean(section.collapsed),
+                children: Array.isArray(section.children) ? section.children.map(child => ({ id: child.id || makeId(), title: child.title || '' })) : []
+              }));
+            }
+          }
+        } catch (_) {}
+        return sampleOutline();
+      }
+
+
+      function installSmoothOutlineDrag() {
+        let active = null;
+        const getH2Cards = () => Array.from(listEl.querySelectorAll(':scope > .section-card'));
+        const getH3Rows = parentList => Array.from(parentList.querySelectorAll(':scope > .h3-row'));
+
+        function animateReorder(elements, move) {
+          const first = new Map(elements.map(el => [el, el.getBoundingClientRect()]));
+          move();
+          elements.forEach(el => {
+            const before = first.get(el);
+            const after = el.getBoundingClientRect();
+            if (!before) return;
+            const dx = before.left - after.left;
+            const dy = before.top - after.top;
+            el.style.transition = 'none';
+            el.style.transform = `translate(${dx}px, ${dy}px)`;
+          });
+          void listEl.offsetHeight;
+          requestAnimationFrame(() => {
+            elements.forEach(el => {
+              el.style.transition = 'transform 180ms cubic-bezier(.2,.8,.2,1)';
+              el.style.transform = '';
+            });
+          });
+        }
+
+        function finishDrag() {
+          if (!active) return;
+          const drag = active;
+          active = null;
+          const newOrder = drag.type === 'h2'
+            ? getH2Cards().map(el => el.dataset.sectionId)
+            : getH3Rows(drag.parentList).map(el => el.dataset.childId);
+          const changed = newOrder.some((id, index) => id !== drag.originalOrder[index]);
+          drag.ghost.remove();
+          const affected = drag.type === 'h2' ? getH2Cards() : getH3Rows(drag.parentList);
+          affected.forEach(el => {
+            el.classList.remove('pointer-placeholder');
+            el.style.transform = '';
+            el.style.transition = '';
+          });
+          if (!changed) return;
+
+          if (drag.type === 'h2') {
+            const map = new Map(outline.map(section => [section.id, section]));
+            outline = newOrder.map(id => map.get(id)).filter(Boolean);
+          } else {
+            const section = outline.find(item => item.id === drag.parentId);
+            if (!section) { render(); return; }
+            const map = new Map(section.children.map(child => [child.id, child]));
+            section.children = newOrder.map(id => map.get(id)).filter(Boolean);
+          }
+          persist();
+          render();
+          showToast(drag.type === 'h2' ? 'H2 section moved' : 'H3 subsection moved');
+        }
+
+        listEl.addEventListener('pointerdown', event => {
+          if (!(event.target instanceof Element)) return;
+          const handle = event.target.closest('.h2-row .drag-handle, .h3-row .drag-handle');
+          if (!handle || event.button !== 0 || active) return;
+          const h2Row = handle.closest('.h2-row');
+          const h3Row = handle.closest('.h3-row');
+          const type = h2Row ? 'h2' : h3Row ? 'h3' : null;
+          if (!type) return;
+          const row = type === 'h2' ? handle.closest('.section-card') : h3Row;
+          if (!row) return;
+          const parentList = type === 'h3' ? row.parentElement : null;
+          const rect = row.getBoundingClientRect();
+          const ghost = row.cloneNode(true);
+          ghost.classList.remove('dragging', 'drop-target', 'pointer-placeholder');
+          ghost.classList.add('pointer-ghost');
+          ghost.style.left = `${rect.left}px`;
+          ghost.style.top = `${rect.top}px`;
+          ghost.style.width = `${rect.width}px`;
+          document.body.appendChild(ghost);
+          row.classList.add('pointer-placeholder');
+          active = {
+            type, row, ghost, parentList,
+            parentId: parentList ? parentList.dataset.parentId : null,
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            offsetY: event.clientY - rect.top,
+            originalOrder: type === 'h2'
+              ? getH2Cards().map(el => el.dataset.sectionId)
+              : getH3Rows(parentList).map(el => el.dataset.childId)
+          };
+          event.preventDefault();
+        }, true);
+
+        window.addEventListener('pointermove', event => {
+          if (!active || event.pointerId !== active.pointerId) return;
+          event.preventDefault();
+          const drag = active;
+          const dx = event.clientX - drag.startX;
+          const dy = event.clientY - drag.startY;
+          drag.ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.01)`;
+          const centerY = event.clientY - drag.offsetY + drag.row.offsetHeight / 2;
+          const siblings = (drag.type === 'h2'
+            ? getH2Cards()
+            : getH3Rows(drag.parentList)).filter(el => el !== drag.row);
+          const anchor = siblings.find(el => {
+            const rect = el.getBoundingClientRect();
+            return centerY < rect.top + rect.height / 2;
+          }) || null;
+          const parent = drag.type === 'h2' ? listEl : drag.parentList;
+          const insertBefore = anchor || (drag.type === 'h3'
+            ? drag.parentList.querySelector(':scope > .add-h3')
+            : null);
+          if (drag.row.nextElementSibling === insertBefore) return;
+          const affected = drag.type === 'h2' ? getH2Cards() : getH3Rows(drag.parentList);
+          animateReorder(affected, () => {
+            if (insertBefore) parent.insertBefore(drag.row, insertBefore);
+            else parent.appendChild(drag.row);
+          });
+        }, { passive: false });
+
+        window.addEventListener('pointerup', event => {
+          if (active && event.pointerId === active.pointerId) finishDrag();
+        }, true);
+        window.addEventListener('pointercancel', event => {
+          if (active && event.pointerId === active.pointerId) finishDrag();
+        }, true);
+        document.addEventListener('dragstart', event => {
+          if (event.target instanceof Element && event.target.closest('.drag-handle')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      }
+
+
+      // Live SEO slug generator. Source text is saved separately from the outline.
+      const SLUG_STORAGE_KEY = 'seo-outline-studio-slug-source-v1';
+      const slugSourceInput = $('#slugSourceInput');
+      const slugOutputInput = $('#slugOutput');
+
+      function makeSlug(value) {
+        return String(value || '')
+          .trim()
+          .normalize('NFKD')
+          .replace(/\p{M}/gu, '')
+          .toLowerCase()
+          .replace(/&/g, ' and ')
+          .replace(/[’']/g, '')
+          .replace(/[^\p{L}\p{N}]+/gu, '-')
+          .replace(/-{2,}/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function updateSlugPreview() {
+        slugOutputInput.value = makeSlug(slugSourceInput.value);
+      }
+
+      async function copySlug() {
+        const value = slugOutputInput.value.trim();
+        if (!value) {
+          showToast('Enter a keyword or title first');
+          slugSourceInput.focus();
+          return;
+        }
+        try {
+          if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = value;
+            temp.setAttribute('readonly', '');
+            temp.style.cssText = 'position:fixed;left:-10000px;top:0;opacity:0;';
+            document.body.appendChild(temp);
+            temp.select();
+            const success = document.execCommand('copy');
+            temp.remove();
+            if (!success) throw new Error('Clipboard copy unavailable');
+          }
+          showToast('Slug copied to clipboard');
+        } catch (error) {
+          slugOutputInput.focus();
+          slugOutputInput.select();
+          showToast('Copy was blocked. The slug is selected for manual copying.');
+        }
+      }
+
+      try {
+        slugSourceInput.value = localStorage.getItem(SLUG_STORAGE_KEY) || '';
+      } catch (_) {}
+      updateSlugPreview();
+      slugSourceInput.addEventListener('input', () => {
+        updateSlugPreview();
+        try { localStorage.setItem(SLUG_STORAGE_KEY, slugSourceInput.value); } catch (_) {}
+      });
+      $('#copySlugBtn').addEventListener('click', copySlug);
+
+      $('#addH2Btn').addEventListener('click', addH2);
+      $('#panelAddH2Btn').addEventListener('click', addH2);
+      $('#quickAddH2Btn').addEventListener('click', addH2);
+      $('#quickCopyOutlineBtn').addEventListener('click', copyFormattedOutline);
+      const quickOutlineActions = $('#quickOutlineActions');
+      const editorPanel = $('.editor-panel');
+      function updateQuickOutlineActions() {
+        if (window.innerWidth <= 700) {
+          quickOutlineActions.hidden = true;
+          return;
+        }
+        const panelRect = editorPanel.getBoundingClientRect();
+        const centerY = window.innerHeight / 2;
+        const panelCoversCenter = panelRect.top < centerY && panelRect.bottom > centerY;
+        const primaryRect = $('#addH2Btn').getBoundingClientRect();
+        const primaryVisible = primaryRect.bottom > 0 && primaryRect.top < window.innerHeight;
+        if (!panelCoversCenter || primaryVisible) {
+          quickOutlineActions.hidden = true;
+          return;
+        }
+        const actionWidth = quickOutlineActions.offsetWidth || 104;
+        const preferredLeft = panelRect.right + 14;
+        const safeLeft = Math.min(preferredLeft, window.innerWidth - actionWidth - 12);
+        quickOutlineActions.style.left = `${Math.max(8, Math.round(safeLeft))}px`;
+        quickOutlineActions.hidden = false;
+      }
+      window.addEventListener('scroll', updateQuickOutlineActions, { passive: true });
+      window.addEventListener('resize', updateQuickOutlineActions);
+      $('#importBtn').addEventListener('click', openImport);
+      $('#closeImportBtn').addEventListener('click', closeImport);
+      $('#cancelImportBtn').addEventListener('click', closeImport);
+      $('#importModal').addEventListener('click', event => { if (event.target === $('#importModal')) closeImport(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeImport(); });
+      $('#confirmImportBtn').addEventListener('click', () => {
+        const parsed = importOutline($('#importText').value);
+        if (!parsed.length) { showToast('No H2: or H3: headings were found'); return; }
+        if (outline.length && !window.confirm('Replace the current outline with the imported text?')) return;
+        outline = parsed; persist(); render(); closeImport(); $('#importText').value = ''; showToast(`Imported ${outline.length} H2 section(s)`);
+      });
+      $('#clearBtn').addEventListener('click', clearOutline);
+      $('#clearWordCountsBtn').addEventListener('click', () => {
+        const assignedCount = outline.filter(section => String(section.wordCount || '').trim()).length;
+        if (!assignedCount) {
+          showToast('There are no word-count settings to clear');
+          return;
+        }
+        outline.forEach(section => { section.wordCount = ''; });
+        persist();
+        render();
+        showToast(`Cleared word counts from ${assignedCount} H2 section${assignedCount === 1 ? '' : 's'}`);
+      });
+      $('#exportBtn').addEventListener('click', exportText);
+      $('#copyBtn').addEventListener('click', copyFormattedOutline);
+      $('#copyPreviewBtn').addEventListener('click', () => copyText(plainText()));
+      $('#selectPreviewBtn').addEventListener('click', () => { previewEl.focus(); previewEl.select(); showToast('Text selected — press Ctrl+C or ⌘C to copy'); });
+
+      outline = loadSaved();
+      render();
+      installSmoothOutlineDrag();
+      updateQuickOutlineActions();
+    })();
+  </script>
+</body>
+</html>
